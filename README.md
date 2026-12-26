@@ -20,6 +20,18 @@
 
 ---
 
+## 🎥 iTantra Walkthrough & Demo Video
+
+> **New to iTantra?** Watch the complete step-by-step video explanation covering how the app works, its offline architecture, and a live demonstration:
+>
+> [![Watch iTantra Project Explanation](https://img.youtube.com/vi/tS3efCRIQ3E/hqdefault.jpg)](https://www.youtube.com/watch?v=tS3efCRIQ3E&autoplay=1)
+>
+> [![Watch Full Explanation on YouTube](https://img.shields.io/badge/Watch_Full_Explanation-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=tS3efCRIQ3E&autoplay=1)
+>
+> 🔗 **Direct Link:** [Watch iTantra Project Explanation on YouTube](https://www.youtube.com/watch?v=tS3efCRIQ3E&autoplay=1)
+
+---
+
 ## 📌 Overview
 
 **iTantra** is a mission-critical, zero-cloud Android communication system engineered for defense, disaster management, remote exploration, and field operations where cellular towers and satellite internet are compromised or unavailable.
