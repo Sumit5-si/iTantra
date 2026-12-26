@@ -24,7 +24,7 @@
 
 **iTantra** is a mission-critical, zero-cloud Android communication system engineered for defense, disaster management, remote exploration, and field operations where cellular towers and satellite internet are compromised or unavailable.
 
-Instead of streaming heavy raw audio over fragile radio frequencies, iTantra transcribes human speech into text locally, translates it into the recipient's chosen dialect, transmits ultra-compact micro-text packets over direct peer-to-peer wireless links (Wi-Fi Direct / Bluetooth), and resynthesizes natural, audible speech on the receiving terminal.
+Instead of streaming heavy raw audio over fragile radio frequencies, iTantra transcribes human speech into text locally, packages it with its language tag, transmits ultra-compact micro-text packets over direct peer-to-peer wireless links (Wi-Fi Direct / Bluetooth), and resynthesizes natural, audible speech on the receiving terminal.
 
 ---
 
@@ -33,7 +33,7 @@ Instead of streaming heavy raw audio over fragile radio frequencies, iTantra tra
 | Feature | Description |
 | :--- | :--- |
 | 🎙️ **Zero-Cloud STT** | 100% on-device local Speech-to-Text inference. Voice never leaves the device as raw audio. |
-| 🌐 **10 Indian Languages** | Real-time bidirectional translation across Hindi, Gujarati, Marathi, Kannada, Malayalam, Tamil, Telugu, Odia, Bengali, and English. |
+| 🌐 **10 Indian Languages** | On-device Speech-to-Text (STT) and Text-to-Speech (TTS) across Hindi, Gujarati, Marathi, Kannada, Malayalam, Tamil, Telugu, Odia, Bengali, and English. |
 | 🔊 **Persona-Adaptive TTS** | Dynamic voice profile tuning with selectable **👦 Boy** (low pitch, rapid delivery) and **👧 Girl** (bright pitch, melodic contour) speaker voices. |
 | 📡 **Hybrid P2P Mesh** | High-throughput **Wi-Fi Direct** raw TCP socket pipeline with automatic **Bluetooth Classic (RFCOMM)** fallback. |
 | 📻 **Dual Comm Modes** | **Walkie-Talkie (PTT)** with instant release latch, and **Continuous Hands-Free** mode with silence detection (450ms). |
@@ -59,15 +59,9 @@ Instead of streaming heavy raw audio over fragile radio frequencies, iTantra tra
              │                                                                │
              ▼                                                                │
 ┌─────────────────────────┐                                      ┌─────────────────────────┐
-│  On-Device Translation  │                                      │  Incoming Packet Parser │
-│  (e.g., Hindi -> Tamil) │                                      │  & Checksum Validator   │
-└────────────┬────────────┘                                      └────────────▲────────────┘
-             │                                                                │
-             ▼                                                                │
-┌─────────────────────────┐          P2P Air Interface           ┌────────────┴────────────┐
-│  Compact Packet Builder │ ───────────────────────────────────► │  Wi-Fi Direct / BT      │
-│  (<256 Bytes JSON)      │   Wi-Fi Direct / Bluetooth RFCOMM    │  Socket Receiver        │
-└─────────────────────────┘                                      └─────────────────────────┘
+│  Compact Packet Builder │          P2P Air Interface           │  Incoming Packet Parser │
+│  (<256 Bytes JSON)      │ ───────────────────────────────────► │  & Checksum Validator   │
+└─────────────────────────┘   Wi-Fi Direct / Bluetooth RFCOMM    └─────────────────────────┘
 ```
 
 ---
@@ -148,8 +142,6 @@ iTantra/
 │   │       ├── java/com/itantra/app/
 │   │       │   ├── communication/      # Wi-Fi Direct & Bluetooth Classic P2P sockets
 │   │       │   ├── data/               # Room database, message entities & repositories
-│   │       │   ├── di/                 # Dependency injection modules
-│   │       │   ├── translation/        # Offline dictionary & neural translation engine
 │   │       │   ├── ui/                 # Jetpack Compose UI (HomeScreen, Theme, Cards)
 │   │       │   ├── voice/
 │   │       │   │   ├── stt/            # Offline Speech-to-Text & VAD capture logic
